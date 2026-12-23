@@ -34,9 +34,9 @@ const columns = [
     title: "CONNECT",
     links: [
       { label: "Contact", target: "contact" },
-      { label: "GitHub", href: "https://github.com/" },
-      { label: "LinkedIn", href: "https://www.linkedin.com/" },
-      { label: "Email", href: "mailto:" },
+      { label: "GitHub", href: "https://github.com/naichal18" },
+      { label: "LinkedIn", href: "https://linkedin.com/in/naichal-gajera-5914b229a" },
+      { label: "Email", href: "mailto:naichalgajera68@gmail.com" },
     ],
   },
 ];
