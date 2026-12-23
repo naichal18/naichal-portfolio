@@ -260,7 +260,7 @@ function AIAssistant() {
 
       const response =
         await fetch(
-          "http://localhost:5000/api/chat",
+          "/api/chat",
           {
             method: "POST",
 
@@ -403,7 +403,7 @@ function AIAssistant() {
             text:
               `### Connection Error\n\n` +
               `${errorMessage}\n\n` +
-              `Please make sure the **Naichal AI backend** is running on \`http://localhost:5000\`.`,
+              `The assistant is temporarily unavailable. Please try again in a moment, or email naichalgajera68@gmail.com.`,
           },
 
         ]
