@@ -20,12 +20,12 @@ const socialLinks = [
   {
     label: "GitHub",
     icon: <FaGithub />,
-    href: "https://github.com/",
+    href: "https://github.com/naichal18",
   },
   {
     label: "LinkedIn",
     icon: <FaLinkedin />,
-    href: "https://www.linkedin.com/",
+    href: "https://linkedin.com/in/naichal-gajera-5914b229a",
   },
   {
   label: "Email",
@@ -90,7 +90,7 @@ export default function Footer() {
           </p>
 
           <a
-            href="mailto:your-email@example.com"
+            href="mailto:naichalgajera68@gmail.com"
             className="footer__opportunity"
           >
             <span>OPEN TO OPPORTUNITIES</span>
@@ -165,16 +165,12 @@ export default function Footer() {
           </p>
 
           <a
-            href="mailto:your-email@example.com"
+            href="#contact"
             className="footer__message-button"
           >
             <FaEnvelope />
-            <a href="#contact" className="footer-message-button">
-
             <span>SEND ME A MESSAGE</span>
-
             <span className="footer__message-arrow">↗</span>
-            </a>
           </a>
         </div>
       </div>
