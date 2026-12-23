@@ -51,9 +51,9 @@ const certifications = [
     issuer: "C-DAC × GIST PACE",
     title: "Python Programming",
     description:
-      "Completed a 3-month Python programming course by C-DAC, covering fundamentals, problem-solving, and practical coding.",
-    tags: ["Python", "C-DAC", "PACE"],
-    year: "2023",
+      "Completed a 60-hour Python programming course by C-DAC PACE at Megabyte Computer Education, Bapunagar, with Grade A+.",
+    tags: ["Python", "60 Hours", "Grade A+"],
+    year: "2025 – 2026",
     type: "CERTIFICATION",
   },
   {
