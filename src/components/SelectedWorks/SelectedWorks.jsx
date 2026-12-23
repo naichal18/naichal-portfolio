@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import DepthCarousel from "../DepthCarousel/DepthCarousel";
 import "./SelectedWorks.css";
 
@@ -9,6 +9,33 @@ import "./SelectedWorks.css";
 const projects = [
   {
     id: "01",
+    name: "PHISHGUARD: Phishing Website Detection",
+
+    description:
+      "A machine learning web app that classifies a submitted URL as phishing or legitimate using character-level TF-IDF features and a logistic regression classifier, served through a FastAPI endpoint that returns a prediction with a confidence score. A typosquat guard catches lookalike domains by comparing the registrable domain against the Tranco top 10,000 list.",
+
+    stack: [
+      "Python",
+      "scikit-learn",
+      "TF-IDF",
+      "FastAPI",
+      "React",
+      "Render",
+    ],
+
+    image: "/projects/phishguard.png",
+
+    accent: "#16c784",
+
+    liveDemo:
+      "https://phishing-website-detection-gules.vercel.app",
+
+    github:
+      "https://github.com/naichal18/phishing-website-detection",
+  },
+
+  {
+    id: "02",
     name: "Society Management System",
 
     description:
@@ -38,11 +65,11 @@ const projects = [
   },
 
   {
-    id: "02",
+    id: "03",
     name: "Netflix Content & User Behaviour Analytics Dashboard",
 
     description:
-      "An interactive Power BI dashboard designed to analyze Netflix content trends, user preferences, ratings, genres, release patterns, and key performance indicators to uncover meaningful insights from entertainment data.",
+      "An interactive Power BI dashboard built on a cleaned Netflix titles dataset (6,131 movies and 2,676 TV shows across 87 countries). It covers content-type and rating distribution, top countries, release-year trends, top genres and user-behaviour metrics. The .pbix file is downloadable, and the GitHub repo holds the screenshots and full write-up.",
 
     stack: [
       "Python",
@@ -58,13 +85,16 @@ const projects = [
     accent: "#e50914",
 
     liveDemo:
-      "https://app.powerbi.com/",
+      "/Netflix Dashboard.pbix",
 
-    github: null,
+    liveLabel: "DOWNLOAD .PBIX",
+
+    github:
+      "https://github.com/naichal18/netflix-dashboard-analysis",
   },
 
   {
-    id: "03",
+    id: "04",
     name: "Event Management System",
 
     description:
@@ -93,7 +123,7 @@ const projects = [
   },
 
   {
-    id: "04",
+    id: "05",
     name: "Nexora IT Solution",
 
     description:
@@ -157,23 +187,64 @@ function SelectedWorks() {
   const [hoveredProject, setHoveredProject] =
     useState(null);
 
+  const [isTouch, setIsTouch] = useState(false);
+
+  const workspaceRef = useRef(null);
+
 
   /* =======================================================
-     DETECT WHICH CAROUSEL CARD IS HOVERED
+     TOUCH / SMALL SCREEN DETECTION
+     Hover does not exist on phones, so the details panel
+     needs a tapped selection instead.
   ======================================================= */
 
-  const handlePointerMove = (event) => {
-    const card = event.target.closest(
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const query = window.matchMedia(
+      "(hover: none), (max-width: 850px)"
+    );
+
+    const apply = () => {
+      const touch = query.matches;
+
+      setIsTouch(touch);
+
+      setHoveredProject(
+        (current) => (touch ? current ?? 0 : current)
+      );
+    };
+
+    apply();
+
+    query.addEventListener?.("change", apply);
+
+    return () => {
+      query.removeEventListener?.("change", apply);
+    };
+  }, []);
+
+
+  /* =======================================================
+     WORK OUT WHICH CARD WAS POINTED AT
+  ======================================================= */
+
+  const projectIndexFromEvent = useCallback((event) => {
+    const target = event.target;
+
+    if (!target || !target.closest) return -1;
+
+    const card = target.closest(
       ".depth-carousel__card"
     );
 
-    if (!card) return;
+    if (!card) return -1;
 
     const carousel = card.closest(
       ".depth-carousel"
     );
 
-    if (!carousel) return;
+    if (!carousel) return -1;
 
     const cards = Array.from(
       carousel.querySelectorAll(
@@ -183,20 +254,45 @@ function SelectedWorks() {
 
     const index = cards.indexOf(card);
 
-    if (
-      index >= 0 &&
-      index < projects.length
-    ) {
-      setHoveredProject(index);
-    }
+    return index >= 0 && index < projects.length
+      ? index
+      : -1;
+  }, []);
+
+
+  /* =======================================================
+     HOVER (mouse only)
+  ======================================================= */
+
+  const handlePointerMove = (event) => {
+    if (event.pointerType === "touch") return;
+
+    const index = projectIndexFromEvent(event);
+
+    if (index >= 0) setHoveredProject(index);
   };
 
 
   /* =======================================================
-     POINTER LEAVE
+     TAP / CLICK
   ======================================================= */
 
-  const handlePointerLeave = () => {
+  const handleClick = (event) => {
+    const index = projectIndexFromEvent(event);
+
+    if (index >= 0) setHoveredProject(index);
+  };
+
+
+  /* =======================================================
+     POINTER LEAVE (mouse only)
+  ======================================================= */
+
+  const handlePointerLeave = (event) => {
+    if (isTouch) return;
+
+    if (event && event.pointerType === "touch") return;
+
     setHoveredProject(null);
   };
 
@@ -237,8 +333,10 @@ function SelectedWorks() {
 
       <div
         className="selected-works__workspace"
+        ref={workspaceRef}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
+        onClick={handleClick}
       >
 
         {/* =================================================
@@ -282,6 +380,12 @@ function SelectedWorks() {
 
               showControls
               showIndicators
+
+              onChange={(index) => {
+                if (isTouch && index >= 0) {
+                  setHoveredProject(index);
+                }
+              }}
             />
 
           </div>
@@ -402,7 +506,7 @@ function SelectedWorks() {
                 <div className="project-detail__actions">
 
                   {/* ===============================
-                      LIVE DEMO
+                      PRIMARY LINK
                   =============================== */}
 
                   <a
@@ -417,7 +521,11 @@ function SelectedWorks() {
                   >
 
                     <span>
-                      LIVE DEMO
+                      {
+                        projects[
+                          hoveredProject
+                        ].liveLabel || "LIVE DEMO"
+                      }
                     </span>
 
                     <span className="project-detail__button-arrow">
@@ -535,7 +643,9 @@ function SelectedWorks() {
         <span className="selected-works__hint-line" />
 
         <span>
-          Move across the project cards
+          {isTouch
+            ? "Tap a project card, or use the arrows, to explore"
+            : "Move across the project cards"}
         </span>
 
       </div>
