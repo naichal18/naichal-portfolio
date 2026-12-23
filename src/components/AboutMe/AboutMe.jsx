@@ -580,7 +580,7 @@ const AboutMe = () => {
               </span>
 
               <strong>
-                B.Tech · Computer Engineering
+                B.E. · Computer Engineering
               </strong>
 
             </div>
