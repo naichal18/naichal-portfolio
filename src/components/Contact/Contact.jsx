@@ -16,7 +16,7 @@ const socialItems = [
     letter: "C",
     icon: <FaGithub />,
     label: "GitHub",
-    href: "https://github.com/",
+    href: "https://github.com/naichal18",
   },
   {
     letter: "O",
@@ -28,7 +28,7 @@ const socialItems = [
     letter: "N",
     icon: <FaLinkedin />,
     label: "LinkedIn",
-    href: "https://www.linkedin.com/",
+    href: "https://linkedin.com/in/naichal-gajera-5914b229a",
   },
   {
     letter: "T",
@@ -40,7 +40,7 @@ const socialItems = [
     letter: "A",
     icon: <FaEnvelope />,
     label: "Email",
-    href: "https://mail.google.com/mail/?view=cm&fs=1&to=YOUR_EMAIL@gmail.com",
+    href: "https://mail.google.com/mail/?view=cm&fs=1&to=naichalgajera68@gmail.com",
   },
   {
     letter: "C",
