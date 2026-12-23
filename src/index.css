@@ -14,7 +14,6 @@ body {
 /* =========================================
    NAICHAL PORTFOLIO — GLOBAL DESIGN TOKENS
 ========================================= */
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&display=swap');
 :root {
   /* Brand */
   --color-primary: #2457ff;
