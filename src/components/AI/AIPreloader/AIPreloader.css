@@ -1,0 +1,893 @@
+/* =========================================================
+   NAICHAL AI PRELOADER
+   FIERY AI EYE SCANNER
+========================================================= */
+
+.ai-preloader {
+  position: fixed;
+  inset: 0;
+
+  width: 100%;
+  height: 100vh;
+
+  z-index: 99999;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  background: #0f0c12;
+
+  color: #fff;
+
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+}
+
+
+/* =========================================================
+   GRID
+========================================================= */
+
+.preloader-grid {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 111, 55, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 111, 55, 0.035) 1px,
+      transparent 1px
+    );
+
+  background-size: 60px 60px;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   AMBIENT LIGHT
+========================================================= */
+
+.ai-preloader::after {
+  content: "";
+
+  position: absolute;
+
+  width: 650px;
+  height: 650px;
+
+  left: 50%;
+  top: 45%;
+
+  transform: translate(-50%, -50%);
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(255, 80, 25, 0.10) 0%,
+      rgba(255, 80, 25, 0.045) 35%,
+      transparent 70%
+    );
+
+  filter: blur(40px);
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+.ai-preloader-status {
+  position: relative;
+  z-index: 5;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  margin-bottom: 45px;
+
+  color: #ff6f37;
+
+  font-size: 13px;
+  font-weight: 800;
+
+  letter-spacing: 3px;
+
+  text-transform: uppercase;
+}
+
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #ff6f37;
+
+  box-shadow:
+    0 0 8px #ff6f37,
+    0 0 20px rgba(255, 111, 55, 0.7);
+
+  animation: statusPulse 1.2s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   EYE SYSTEM
+========================================================= */
+
+.ai-eye-system {
+  position: relative;
+
+  width: 310px;
+  height: 240px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 38px;
+
+  z-index: 4;
+}
+
+
+/* =========================================================
+   OUTER ORBIT RINGS
+========================================================= */
+
+.eye-orbit {
+  position: absolute;
+
+  border-radius: 50%;
+
+  border: 1px solid rgba(255, 111, 55, 0.18);
+
+  pointer-events: none;
+}
+
+
+.orbit-one {
+  width: 230px;
+  height: 230px;
+
+  border-top-color: rgba(255, 111, 55, 0.55);
+  border-bottom-color: transparent;
+
+  animation:
+    orbitRotate 12s linear infinite;
+}
+
+
+.orbit-two {
+  width: 265px;
+  height: 200px;
+
+  transform: rotate(-18deg);
+
+  border-left-color: rgba(255, 111, 55, 0.45);
+  border-right-color: transparent;
+
+  animation:
+    orbitRotateReverse 9s linear infinite;
+}
+
+
+.orbit-three {
+  width: 300px;
+  height: 170px;
+
+  transform: rotate(18deg);
+
+  border-top-color: rgba(255, 111, 55, 0.35);
+  border-bottom-color: transparent;
+
+  animation:
+    orbitRotate 16s linear infinite;
+}
+
+
+/* =========================================================
+   EYE CORNERS
+========================================================= */
+
+.eye-corner {
+  position: absolute;
+
+  width: 20px;
+  height: 20px;
+
+  border-color: rgba(255, 255, 255, 0.8);
+
+  border-style: solid;
+
+  z-index: 8;
+}
+
+
+.eye-corner-tl {
+  top: 12px;
+  left: 25px;
+
+  border-width: 1px 0 0 1px;
+}
+
+
+.eye-corner-tr {
+  top: 12px;
+  right: 25px;
+
+  border-width: 1px 1px 0 0;
+}
+
+
+.eye-corner-bl {
+  bottom: 12px;
+  left: 25px;
+
+  border-width: 0 0 1px 1px;
+}
+
+
+.eye-corner-br {
+  bottom: 12px;
+  right: 25px;
+
+  border-width: 0 1px 1px 0;
+}
+
+
+/* =========================================================
+   EYE SHAPE
+========================================================= */
+
+.ai-eye {
+  position: relative;
+
+  width: 215px;
+  height: 125px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  border-radius:
+    50% 50%
+    50% 50% / 
+    65% 65%
+    35% 35%;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(255, 111, 55, 0.16),
+      rgba(255, 60, 20, 0.035) 55%,
+      transparent 75%
+    );
+
+  border-top:
+    1px solid rgba(255, 111, 55, 0.75);
+
+  border-bottom:
+    1px solid rgba(255, 111, 55, 0.45);
+
+  box-shadow:
+    0 0 20px rgba(255, 111, 55, 0.15),
+    inset 0 0 30px rgba(255, 70, 20, 0.08);
+
+  animation:
+    eyeBreath 2.8s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   EYE OUTER GLOW
+========================================================= */
+
+.eye-glow {
+  position: absolute;
+
+  width: 160px;
+  height: 95px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      ellipse,
+      rgba(255, 82, 25, 0.45),
+      rgba(255, 82, 25, 0.14) 40%,
+      transparent 72%
+    );
+
+  filter: blur(18px);
+
+  animation:
+    glowPulse 2s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   IRIS
+========================================================= */
+
+.eye-iris {
+  position: relative;
+
+  width: 92px;
+  height: 92px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle at 48% 45%,
+      #ffb18d 0%,
+      #ff6f37 20%,
+      #ff3d12 42%,
+      #b92708 64%,
+      #401208 82%,
+      #120807 100%
+    );
+
+  box-shadow:
+    0 0 20px rgba(255, 78, 25, 0.85),
+    0 0 50px rgba(255, 60, 15, 0.45),
+    inset 0 0 25px rgba(255, 150, 90, 0.35);
+
+  overflow: hidden;
+
+  animation:
+    irisRotate 7s linear infinite;
+}
+
+
+/* =========================================================
+   IRIS ENERGY
+========================================================= */
+
+.iris-energy {
+  position: absolute;
+
+  width: 100%;
+  height: 100%;
+
+  border-radius: 50%;
+
+  border: 2px solid transparent;
+
+  border-top-color: rgba(255, 180, 130, 0.85);
+  border-left-color: rgba(255, 70, 20, 0.65);
+
+  filter: blur(0.5px);
+}
+
+
+.energy-one {
+  transform: rotate(15deg) scale(0.95);
+
+  animation:
+    energyRotate 2.5s linear infinite;
+}
+
+
+.energy-two {
+  transform: rotate(110deg) scale(0.82);
+
+  border-top-color: rgba(255, 230, 190, 0.75);
+  border-left-color: transparent;
+
+  animation:
+    energyRotateReverse 1.8s linear infinite;
+}
+
+
+.energy-three {
+  transform: rotate(210deg) scale(0.72);
+
+  border-top-color: rgba(255, 80, 25, 0.9);
+  border-right-color: rgba(255, 140, 80, 0.6);
+
+  animation:
+    energyRotate 3s linear infinite;
+}
+
+
+.energy-four {
+  transform: rotate(285deg) scale(0.88);
+
+  border-bottom-color: rgba(255, 190, 140, 0.65);
+  border-top-color: transparent;
+
+  animation:
+    energyRotateReverse 2.2s linear infinite;
+}
+
+
+/* =========================================================
+   IRIS RING
+========================================================= */
+
+.iris-ring {
+  position: absolute;
+
+  inset: 7px;
+
+  border-radius: 50%;
+
+  border:
+    1px solid rgba(255, 205, 165, 0.55);
+
+  box-shadow:
+    0 0 10px rgba(255, 111, 55, 0.45);
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   PUPIL
+========================================================= */
+
+.eye-pupil {
+  position: relative;
+
+  width: 38px;
+  height: 52px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      ellipse,
+      #000000 0%,
+      #050505 60%,
+      #160b08 100%
+    );
+
+  box-shadow:
+    0 0 10px rgba(0, 0, 0, 0.9),
+    inset 0 0 10px #000;
+
+  z-index: 5;
+
+  transform: rotate(-4deg);
+}
+
+
+/* Pupil glow */
+
+.pupil-glow {
+  position: absolute;
+
+  width: 9px;
+  height: 9px;
+
+  top: 12px;
+  right: 8px;
+
+  border-radius: 50%;
+
+  background: #fff;
+
+  box-shadow:
+    0 0 8px #fff,
+    0 0 15px rgba(255, 111, 55, 0.9);
+
+  opacity: 0.9;
+}
+
+
+/* =========================================================
+   SCAN LINE
+========================================================= */
+
+.eye-scan-line {
+  position: absolute;
+
+  left: 5%;
+  right: 5%;
+
+  height: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 111, 55, 0.2),
+      #ff6f37,
+      rgba(255, 111, 55, 0.2),
+      transparent
+    );
+
+  box-shadow:
+    0 0 8px rgba(255, 111, 55, 0.9),
+    0 0 20px rgba(255, 111, 55, 0.45);
+
+  z-index: 10;
+
+  animation:
+    scanEye 2s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   HIGHLIGHT
+========================================================= */
+
+.eye-highlight {
+  position: absolute;
+
+  width: 42px;
+  height: 16px;
+
+  top: 20px;
+  left: 65px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      ellipse,
+      rgba(255, 220, 195, 0.45),
+      transparent 70%
+    );
+
+  filter: blur(4px);
+
+  transform: rotate(-12deg);
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   BRAND
+========================================================= */
+
+.ai-preloader-brand {
+  position: relative;
+  z-index: 5;
+
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  margin-bottom: 28px;
+
+  font-size: 58px;
+
+  line-height: 1;
+
+  font-weight: 900;
+
+  letter-spacing: -3px;
+}
+
+
+.ai-preloader-brand span {
+  color: #ffffff;
+}
+
+
+.ai-preloader-brand strong {
+  color: #ff6f37;
+}
+
+
+/* =========================================================
+   PROGRESS
+========================================================= */
+
+.ai-preloader-progress {
+  position: relative;
+  z-index: 5;
+
+  width: min(520px, 75vw);
+}
+
+
+.progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 10px;
+
+  color: rgba(255, 255, 255, 0.48);
+
+  font-size: 11px;
+
+  font-weight: 800;
+
+  letter-spacing: 1.5px;
+}
+
+
+.progress-header strong {
+  color: #ff6f37;
+}
+
+
+.progress-track {
+  width: 100%;
+  height: 3px;
+
+  overflow: hidden;
+
+  background: rgba(255, 255, 255, 0.08);
+}
+
+
+.progress-fill {
+  height: 100%;
+
+  background:
+    linear-gradient(
+      90deg,
+      #ff4d21,
+      #ff6f37,
+      #ff9875
+    );
+
+  box-shadow:
+    0 0 10px rgba(255, 111, 55, 0.8),
+    0 0 25px rgba(255, 111, 55, 0.3);
+
+  transition: width 0.12s linear;
+}
+
+
+.progress-footer {
+  display: flex;
+  justify-content: space-between;
+
+  margin-top: 13px;
+
+  color: rgba(255, 255, 255, 0.28);
+
+  font-size: 9px;
+
+  font-weight: 800;
+
+  letter-spacing: 1.5px;
+}
+
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes statusPulse {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(0.8);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+
+@keyframes orbitRotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+@keyframes orbitRotateReverse {
+  from {
+    transform: rotate(360deg);
+  }
+
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+
+@keyframes eyeBreath {
+  0%,
+  100% {
+    transform: scale(0.97);
+  }
+
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.92);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+
+@keyframes irisRotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+@keyframes energyRotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+@keyframes energyRotateReverse {
+  from {
+    transform: rotate(360deg);
+  }
+
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+
+@keyframes scanEye {
+  0% {
+    transform: translateY(-45px);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  50% {
+    transform: translateY(45px);
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-45px);
+    opacity: 0;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .ai-preloader-status {
+    margin-bottom: 32px;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+  }
+
+
+  .ai-eye-system {
+    width: 270px;
+    height: 210px;
+
+    margin-bottom: 30px;
+  }
+
+
+  .ai-eye {
+    width: 185px;
+    height: 108px;
+  }
+
+
+  .ai-eye-iris {
+    width: 78px;
+    height: 78px;
+  }
+
+
+  .eye-pupil {
+    width: 32px;
+    height: 44px;
+  }
+
+
+  .orbit-one {
+    width: 200px;
+    height: 200px;
+  }
+
+
+  .orbit-two {
+    width: 235px;
+    height: 180px;
+  }
+
+
+  .orbit-three {
+    width: 265px;
+    height: 150px;
+  }
+
+
+  .ai-preloader-brand {
+    font-size: 43px;
+
+    letter-spacing: -2px;
+  }
+
+
+  .ai-preloader-progress {
+    width: 78vw;
+  }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .status-dot,
+  .eye-orbit,
+  .ai-eye,
+  .eye-glow,
+  .iris-energy,
+  .ai-eye-scan-line {
+    animation: none !important;
+  }
+}

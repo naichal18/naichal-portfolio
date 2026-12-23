@@ -1,0 +1,886 @@
+/* =========================================================
+   ABOUT ME
+========================================================= */
+
+.about-me {
+  position: relative;
+
+  width: 100%;
+  min-height: 100vh;
+
+  padding:
+    80px
+    5vw
+    70px;
+
+  box-sizing: border-box;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 75% 48%,
+      rgba(255, 111, 55, 0.10),
+      transparent 37%
+    ),
+
+    #07070b;
+
+  color: #ffffff;
+}
+
+
+/* =========================================================
+   BACKGROUND GLOW
+========================================================= */
+
+.about-me__glow {
+  position: absolute;
+
+  width: 650px;
+  height: 650px;
+
+  right: -180px;
+  top: 70px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(255, 111, 55, 0.12),
+      transparent 68%
+    );
+
+  filter:
+    blur(55px);
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.about-me__header {
+  position: relative;
+
+  z-index: 50;
+
+  width: 100%;
+
+  max-width: 1450px;
+
+  margin:
+    0 auto 20px;
+}
+
+
+.about-me__eyebrow {
+  color: #85858f;
+
+  font-size: 11px;
+
+  font-weight: 800;
+
+  letter-spacing:
+    0.18em;
+}
+
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+.about-me__main {
+  position: relative;
+
+  z-index: 5;
+
+  width: 100%;
+
+  max-width: 1450px;
+
+  min-height: 650px;
+
+  margin: 0 auto;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(430px, 0.86fr)
+    minmax(620px, 1.14fr);
+
+  gap: 10px;
+
+  align-items: center;
+}
+
+
+/* =========================================================
+   LEFT CONTENT
+========================================================= */
+
+.about-me__info {
+  position: relative;
+
+  z-index: 50;
+
+  max-width: 650px;
+
+  padding-right: 15px;
+}
+
+
+/* =========================================================
+   HEADING
+========================================================= */
+
+.about-me__heading {
+  margin: 0;
+
+  max-width: 650px;
+
+  font-size:
+    clamp(
+      42px,
+      4vw,
+      62px
+    );
+
+  line-height:
+    0.98;
+
+  letter-spacing:
+    -0.055em;
+
+  font-weight:
+    900;
+}
+
+
+.heading-white {
+  display: block;
+
+  color: #ffffff;
+}
+
+
+.heading-orange {
+  display: block;
+
+  color: #FF6F37;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   MAIN DESCRIPTION
+========================================================= */
+
+.about-me__lead {
+  max-width: 650px;
+
+  margin:
+    26px
+    0
+    14px;
+
+  font-size:
+    18px;
+
+  line-height:
+    1.55;
+
+  color:
+    #eeeeF2;
+}
+
+
+/* =========================================================
+   SECOND DESCRIPTION
+========================================================= */
+
+.about-me__text {
+  max-width: 650px;
+
+  margin: 0;
+
+  font-size:
+    16px;
+
+  line-height:
+    1.62;
+
+  color:
+    #85858f;
+}
+
+
+/* =========================================================
+   DETAILS
+========================================================= */
+
+.about-me__details {
+  width: 100%;
+
+  margin-top:
+    30px;
+
+  border-top:
+    1px solid
+    rgba(
+      255,
+      255,
+      255,
+      0.09
+    );
+}
+
+
+.about-me__detail {
+  display: grid;
+
+  grid-template-columns:
+    110px
+    1fr;
+
+  gap: 15px;
+
+  padding:
+    13px
+    0;
+
+  border-bottom:
+    1px solid
+    rgba(
+      255,
+      255,
+      255,
+      0.07
+    );
+}
+
+
+.about-me__detail span {
+  color:
+    #666671;
+
+  font-size:
+    10px;
+
+  font-weight:
+    800;
+
+  letter-spacing:
+    0.13em;
+}
+
+
+.about-me__detail strong {
+  color:
+    #dedee6;
+
+  font-size:
+    13px;
+
+  font-weight:
+    600;
+}
+
+
+/* =========================================================
+   RESUME BUTTON
+========================================================= */
+
+.about-me__resume {
+  display:
+    inline-flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  gap:
+    18px;
+
+  margin-top:
+    28px;
+
+  min-height:
+    50px;
+
+  padding:
+    0 23px;
+
+  border:
+    1px solid
+    #FF6F37;
+
+  border-radius:
+    999px;
+
+  background:
+    #FF6F37;
+
+  color:
+    #ffffff;
+
+  font-family:
+    inherit;
+
+  font-size:
+    12px;
+
+  font-weight:
+    800;
+
+  letter-spacing:
+    0.08em;
+
+  cursor:
+    pointer;
+
+  box-shadow:
+    0 15px 40px
+    rgba(
+      255,
+      111,
+      55,
+      0.20
+    );
+
+  transition:
+    transform
+    0.25s ease,
+
+    box-shadow
+    0.25s ease;
+}
+
+
+.about-me__resume:hover {
+  transform:
+    translateY(-3px);
+
+  box-shadow:
+    0 20px 50px
+    rgba(
+      255,
+      111,
+      55,
+      0.35
+    );
+}
+
+
+/* =========================================================
+   RIGHT VISUAL
+========================================================= */
+
+.about-me__visual {
+  position: relative;
+
+  width: 100%;
+
+  height: 650px;
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  overflow:
+    visible;
+
+  perspective:
+    1400px;
+
+  transform-style:
+    preserve-3d;
+}
+
+
+/* =========================================================
+   GLOBE
+========================================================= */
+
+.about-me__globe {
+  position: relative;
+
+  z-index: 8;
+
+  width:
+    400px;
+
+  height:
+    400px;
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  transform-style:
+    preserve-3d;
+
+  filter:
+    drop-shadow(
+      0 0 32px
+      rgba(
+        255,
+        111,
+        55,
+        0.24
+      )
+    );
+}
+
+
+.about-me__globe canvas {
+  display:
+    block;
+
+  width:
+    400px !important;
+
+  height:
+    400px !important;
+
+  outline:
+    none;
+}
+
+
+/* =========================================================
+   ORBIT LINES
+========================================================= */
+
+.about-me__ring {
+  position:
+    absolute;
+
+  left:
+    50%;
+
+  top:
+    50%;
+
+  border:
+    1px dashed
+    rgba(
+      255,
+      111,
+      55,
+      0.20
+    );
+
+  border-radius:
+    50%;
+
+  pointer-events:
+    none;
+
+  transform-style:
+    preserve-3d;
+}
+
+
+/* =========================================================
+   INNER ORBIT
+========================================================= */
+
+.about-me__ring--inner {
+  width:
+    455px;
+
+  height:
+    455px;
+
+  transform:
+    translate(
+      -50%,
+      -50%
+    )
+    rotateX(68deg);
+
+  animation:
+    orbitInner
+    24s
+    linear
+    infinite;
+}
+
+
+/* =========================================================
+   OUTER ORBIT
+========================================================= */
+
+.about-me__ring--outer {
+  width:
+    555px;
+
+  height:
+    555px;
+
+  transform:
+    translate(
+      -50%,
+      -50%
+    )
+    rotateX(68deg);
+
+  border-color:
+    rgba(
+      255,
+      111,
+      55,
+      0.11
+    );
+
+  animation:
+    orbitOuter
+    34s
+    linear
+    infinite
+    reverse;
+}
+
+
+/* =========================================================
+   ORBIT ANIMATION
+========================================================= */
+
+@keyframes orbitInner {
+
+  from {
+    transform:
+      translate(
+        -50%,
+        -50%
+      )
+      rotateX(68deg)
+      rotateZ(0deg);
+  }
+
+  to {
+    transform:
+      translate(
+        -50%,
+        -50%
+      )
+      rotateX(68deg)
+      rotateZ(360deg);
+  }
+
+}
+
+
+@keyframes orbitOuter {
+
+  from {
+    transform:
+      translate(
+        -50%,
+        -50%
+      )
+      rotateX(68deg)
+      rotateZ(0deg);
+  }
+
+  to {
+    transform:
+      translate(
+        -50%,
+        -50%
+      )
+      rotateX(68deg)
+      rotateZ(360deg);
+  }
+
+}
+
+
+/* =========================================================
+   TECHNOLOGY SPHERE
+========================================================= */
+
+.about-me__technology-sphere {
+  position:
+    absolute;
+
+  left:
+    50%;
+
+  top:
+    50%;
+
+  width:
+    500px;
+
+  height:
+    500px;
+
+  transform:
+    translate(
+      -50%,
+      -50%
+    );
+
+  transform-style:
+    preserve-3d;
+
+  pointer-events:
+    none;
+
+  z-index:
+    20;
+}
+
+
+/* =========================================================
+   TECHNOLOGY ITEM
+========================================================= */
+
+.about-me__technology {
+  position:
+    absolute;
+
+  left:
+    50%;
+
+  top:
+    50%;
+
+  width:
+    82px;
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  text-align:
+    center;
+
+  color:
+    #9696a1;
+
+  font-size:
+    9px;
+
+  font-weight:
+    700;
+
+  transform-style:
+    preserve-3d;
+
+  will-change:
+    transform,
+    opacity;
+
+  pointer-events:
+    none;
+}
+
+
+/* =========================================================
+   TECHNOLOGY CONTENT
+========================================================= */
+
+.about-me__technology-content {
+  display:
+    flex;
+
+  flex-direction:
+    column;
+
+  align-items:
+    center;
+
+  gap:
+    7px;
+
+  white-space:
+    nowrap;
+}
+
+
+/* =========================================================
+   TECHNOLOGY BOX
+========================================================= */
+
+.about-me__technology-icon {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+
+    padding: 0;
+}
+
+
+/* =========================================================
+   ACTUAL TECHNOLOGY LOGO
+========================================================= */
+
+.about-me__technology-icon {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+
+    padding: 0;
+} 
+
+
+/* =========================================================
+   TECHNOLOGY NAME
+========================================================= */
+
+.about-me__technology span {
+  color:
+    #9999a4;
+
+  text-shadow:
+    0 2px 10px
+    rgba(
+      0,
+      0,
+      0,
+      0.9
+    );
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (
+  max-width: 1150px
+) {
+
+  .about-me__main {
+    grid-template-columns:
+      1fr;
+  }
+
+
+  .about-me__info {
+    max-width:
+      750px;
+
+    padding-right:
+      0;
+  }
+
+
+  .about-me__visual {
+    min-height:
+      650px;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (
+  max-width: 700px
+) {
+
+  .about-me {
+    padding:
+      70px
+      22px
+      70px;
+  }
+
+
+  .about-me__heading {
+    font-size:
+      42px;
+  }
+
+
+  .heading-orange {
+    white-space:
+      normal;
+  }
+
+
+  .about-me__lead {
+    font-size:
+      17px;
+  }
+
+
+  .about-me__text {
+    font-size:
+      15px;
+  }
+
+
+  .about-me__visual {
+    height:
+      520px;
+
+    transform:
+      scale(0.76);
+
+    transform-origin:
+      center;
+  }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (
+  max-width: 450px
+) {
+
+  .about-me__visual {
+
+    transform:
+      scale(0.62);
+
+  }
+
+}

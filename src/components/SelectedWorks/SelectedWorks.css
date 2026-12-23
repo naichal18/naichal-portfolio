@@ -1,0 +1,706 @@
+/* =========================================================
+   SELECTED WORKS
+   DARK ORANGE PORTFOLIO THEME
+========================================================= */
+
+.selected-works {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: 100px 5vw 120px;
+  box-sizing: border-box;
+  background: #120F17;
+  color: #F5F2EE;
+  overflow: visible;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.selected-works__header {
+  position: relative;
+  z-index: 20;
+  max-width: 900px;
+  margin: 0 auto 65px;
+}
+
+.selected-works__eyebrow {
+  margin-bottom: 18px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #8F8B90;
+}
+
+.selected-works__title {
+  margin: 0;
+  font-size: clamp(48px, 6vw, 86px);
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+  font-weight: 800;
+  color: #F7F4F0;
+}
+
+.selected-works__title span {
+  font-style: italic;
+  color: #FF6F37;
+}
+
+.selected-works__intro {
+  max-width: 700px;
+  margin: 25px 0 0;
+  font-size: 18px;
+  line-height: 1.7;
+  color: #9B969C;
+}
+
+/* =========================================================
+   WORKSPACE
+========================================================= */
+
+.selected-works__workspace {
+  position: relative;
+  width: 100%;
+  max-width: 1450px;
+  min-height: 600px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(500px, 46%) minmax(560px, 54%);
+  align-items: center;
+  isolation: isolate;
+}
+
+/* =========================================================
+   CAROUSEL AREA
+========================================================= */
+
+.selected-works__carousel-area {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  z-index: 10;
+  transform: translateX(0);
+}
+
+.selected-works__carousel {
+  position: relative;
+  width: 100%;
+  height: 560px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  isolation: isolate;
+}
+
+/* =========================================================
+   DEPTH CAROUSEL
+========================================================= */
+
+.selected-works__carousel .depth-carousel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible !important;
+  z-index: 10;
+}
+
+.selected-works__carousel .depth-carousel__stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible !important;
+  transform-style: preserve-3d;
+  z-index: 10;
+}
+
+.selected-works__carousel .depth-carousel__card {
+  position: absolute;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform, opacity, filter;
+  border: 1px solid rgba(255, 111, 55, 0.14);
+  border-radius: 22px;
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.025);
+}
+
+/* Keep project images clean */
+.selected-works__carousel .depth-carousel__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* =========================================================
+   CAROUSEL CONTROLS
+========================================================= */
+
+.selected-works__carousel .depth-carousel__arrow {
+  z-index: 200;
+  color: #120F17;
+  background: #F5F2EE;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+}
+
+.selected-works__carousel .depth-carousel__arrow:hover {
+  background: #FF6F37;
+  color: #120F17;
+}
+
+.selected-works__carousel .depth-carousel__dots {
+  z-index: 200;
+}
+
+.selected-works__carousel .depth-carousel__dot {
+  background: rgba(245, 242, 238, 0.3);
+}
+
+.selected-works__carousel .depth-carousel__dot[aria-selected="true"] {
+  background: #FF6F37;
+}
+
+/* =========================================================
+   DETAILS PANEL
+========================================================= */
+
+.selected-works__details {
+  position: relative;
+  width: 100%;
+  min-height: 560px;
+  z-index: 30;
+  display: flex;
+  align-items: stretch;
+}
+
+/* =========================================================
+   PROJECT DETAIL CARD
+========================================================= */
+
+.project-detail {
+  position: relative;
+  width: 100%;
+  min-height: 560px;
+  padding: 58px 58px 55px;
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 111, 55, 0.22);
+  border-radius: 30px;
+  background:
+    radial-gradient(
+      circle at 85% 10%,
+      rgba(255, 111, 55, 0.08),
+      transparent 32%
+    ),
+    linear-gradient(
+      145deg,
+      #1A161C 0%,
+      #141116 55%,
+      #100D13 100%
+    );
+  box-shadow:
+    0 30px 70px rgba(0, 0, 0, 0.35),
+    0 8px 24px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  overflow: hidden;
+  animation:
+    projectDetailIn
+    0.45s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    both;
+}
+
+/* subtle panel glow */
+.project-detail::after {
+  content: "";
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  right: -100px;
+  bottom: -120px;
+  border-radius: 50%;
+  background: rgba(255, 111, 55, 0.07);
+  filter: blur(55px);
+  pointer-events: none;
+}
+
+/* =========================================================
+   ACCENT LINE
+========================================================= */
+
+.project-detail::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 100%;
+  background: var(--project-accent, #FF6F37);
+}
+
+/* =========================================================
+   PROJECT NUMBER
+========================================================= */
+
+.project-detail__number {
+  position: absolute;
+  top: 27px;
+  right: 30px;
+  width: 62px;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--project-accent, #FF6F37);
+  color: #120F17;
+  font-size: 17px;
+  font-weight: 800;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.3),
+    0 0 25px rgba(255, 111, 55, 0.12);
+}
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.project-detail__content {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+  padding-top: 5px;
+}
+
+.project-detail__label {
+  margin-bottom: 18px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--project-accent, #FF6F37);
+}
+
+.project-detail__title {
+  margin: 0;
+  max-width: 720px;
+  font-size: clamp(42px, 4vw, 67px);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  font-weight: 800;
+  color: #F7F4F0;
+}
+
+.project-detail__description {
+  max-width: 700px;
+  margin: 27px 0 0;
+  font-size: 17px;
+  line-height: 1.72;
+  color: #AAA5AA;
+}
+
+/* =========================================================
+   TECH STACK
+========================================================= */
+
+.project-detail__stack {
+  margin-top: 30px;
+}
+
+.project-detail__stack-label {
+  margin-bottom: 12px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  color: #817B82;
+}
+
+.project-detail__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.project-detail__tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 111, 55, 0.18);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.025);
+  font-size: 13px;
+  color: #D8D3D7;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.project-detail__tag:hover {
+  transform: translateY(-2px);
+  border-color: var(--project-accent, #FF6F37);
+  background: rgba(255, 111, 55, 0.08);
+  color: #FFFFFF;
+}
+
+/* =========================================================
+   ACTION BUTTONS
+========================================================= */
+
+.project-detail__actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.project-detail__button {
+  min-height: 54px;
+  padding: 0 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+/* =========================================================
+   LIVE DEMO
+========================================================= */
+
+.project-detail__button--primary {
+  border: 1px solid var(--project-accent, #FF6F37);
+  background: var(--project-accent, #FF6F37);
+  color: #120F17;
+  box-shadow:
+    0 14px 28px rgba(0, 0, 0, 0.22),
+    0 0 25px rgba(255, 111, 55, 0.08);
+}
+
+.project-detail__button--primary:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 18px 34px rgba(0, 0, 0, 0.3),
+    0 0 30px rgba(255, 111, 55, 0.14);
+}
+
+/* =========================================================
+   GITHUB
+========================================================= */
+
+.project-detail__button--github {
+  border: 1px solid rgba(245, 242, 238, 0.18);
+  background: rgba(255, 255, 255, 0.025);
+  color: #F5F2EE;
+}
+
+.project-detail__button--github:hover {
+  transform: translateY(-3px);
+  border-color: #FF6F37;
+  background: #FF6F37;
+  color: #120F17;
+}
+
+/* =========================================================
+   DISABLED GITHUB
+========================================================= */
+
+.project-detail__button--disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.project-detail__button--disabled:hover {
+  transform: none;
+  border-color: rgba(245, 242, 238, 0.18);
+  background: rgba(255, 255, 255, 0.025);
+  color: #F5F2EE;
+}
+
+/* =========================================================
+   ARROW
+========================================================= */
+
+.project-detail__button-arrow {
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.project-detail__footer {
+  position: absolute;
+  z-index: 2;
+  right: 32px;
+  bottom: 25px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #777177;
+}
+
+.project-detail__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--project-accent, #FF6F37);
+  box-shadow: 0 0 10px rgba(255, 111, 55, 0.35);
+}
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.selected-works__empty {
+  width: 100%;
+  min-height: 560px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #777177;
+}
+
+.selected-works__empty-line {
+  width: 38px;
+  height: 1px;
+  background: #777177;
+}
+
+/* =========================================================
+   HINT
+========================================================= */
+
+.selected-works__hint {
+  position: relative;
+  margin-top: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #777177;
+}
+
+.selected-works__hint-line {
+  width: 38px;
+  height: 1px;
+  background: #777177;
+}
+
+/* =========================================================
+   SECTION FLOW / AMBIENT GLOW
+========================================================= */
+
+.selected-works::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 700px;
+  height: 280px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse,
+    rgba(255, 111, 55, 0.055) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+/* =========================================================
+   ANIMATION
+========================================================= */
+
+@keyframes projectDetailIn {
+  from {
+    opacity: 0;
+    transform: translateX(25px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1150px) {
+  .selected-works {
+    padding-left: 4vw;
+    padding-right: 4vw;
+  }
+
+  .selected-works__workspace {
+    grid-template-columns:
+      minmax(430px, 46%)
+      minmax(500px, 54%);
+  }
+
+  .selected-works__carousel {
+    width: 100%;
+    height: 560px;
+    margin: 0;
+  }
+
+  .project-detail {
+    padding-left: 45px;
+    padding-right: 45px;
+  }
+
+  .project-detail__title {
+    font-size: 52px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 850px) {
+  .selected-works {
+    padding-top: 70px;
+    padding-bottom: 90px;
+  }
+
+  .selected-works__header {
+    margin-bottom: 40px;
+  }
+
+  .selected-works__workspace {
+    display: flex;
+    flex-direction: column;
+    min-height: auto;
+    gap: 25px;
+  }
+
+  .selected-works__carousel-area {
+    height: 500px;
+    width: 100%;
+  }
+
+  .selected-works__carousel {
+    width: 100%;
+    height: 480px;
+    margin: 0;
+    transform: scale(0.82);
+  }
+
+  .selected-works__details {
+    min-height: auto;
+  }
+
+  .project-detail {
+    min-height: auto;
+    padding: 45px 30px 75px;
+  }
+
+  .project-detail__title {
+    font-size: 42px;
+  }
+
+  .project-detail__actions {
+    flex-wrap: wrap;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 520px) {
+  .selected-works {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .selected-works__title {
+    font-size: 48px;
+  }
+
+  .selected-works__intro {
+    font-size: 16px;
+  }
+
+  .selected-works__carousel-area {
+    height: 430px;
+  }
+
+  .selected-works__carousel {
+    height: 430px;
+    transform: scale(0.68);
+  }
+
+  .project-detail {
+    padding: 40px 24px 70px;
+    border-radius: 24px;
+  }
+
+  .project-detail__number {
+    width: 54px;
+    height: 54px;
+    top: 20px;
+    right: 20px;
+  }
+
+  .project-detail__title {
+    font-size: 36px;
+  }
+
+  .project-detail__description {
+    font-size: 15px;
+  }
+
+  .project-detail__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .project-detail__button {
+    width: 100%;
+  }
+
+  .project-detail__footer {
+    right: 24px;
+    bottom: 20px;
+  }
+}

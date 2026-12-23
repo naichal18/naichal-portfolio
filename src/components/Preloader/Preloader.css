@@ -1,0 +1,438 @@
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+
+  width: 100%;
+  height: 100vh;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(255, 82, 24, 0.08),
+      transparent 34%
+    ),
+    #090909;
+
+  color: #ffffff;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+
+/* =========================================
+   GRID
+========================================= */
+
+.preloader__grid {
+  position: absolute;
+  inset: 0;
+
+  opacity: 0.18;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px
+    );
+
+  background-size:
+    70px 70px;
+
+  mask-image:
+    radial-gradient(
+      circle at center,
+      black 20%,
+      transparent 80%
+    );
+
+  pointer-events: none;
+}
+
+
+/* =========================================
+   ORANGE GLOW
+========================================= */
+
+.preloader__glow {
+  position: absolute;
+
+  width: 420px;
+  height: 420px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 70, 20, 0.09);
+
+  filter: blur(90px);
+
+  pointer-events: none;
+}
+
+
+/* =========================================
+   TOP
+========================================= */
+
+.preloader__top {
+  position: absolute;
+
+  top: 34px;
+  left: 42px;
+  right: 42px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 10px;
+
+  letter-spacing: 0.22em;
+
+  color: rgba(255, 255, 255, 0.42);
+}
+
+
+/* =========================================
+   CENTER
+========================================= */
+
+.preloader__center {
+  position: relative;
+
+  width: min(520px, 72vw);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+/* =========================================
+   MONOGRAM
+========================================= */
+
+.preloader__monogram {
+  width: 92px;
+  height: 92px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(255, 82, 24, 0.65);
+
+  border-radius: 50%;
+
+  color: #ff5a1f;
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 24px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.08em;
+
+  box-shadow:
+    0 0 0 1px rgba(255, 82, 24, 0.06),
+    0 0 45px rgba(255, 82, 24, 0.12);
+
+  position: relative;
+
+  margin-bottom: 54px;
+}
+
+
+/* outer ring */
+
+.preloader__monogram::before {
+  content: "";
+
+  position: absolute;
+
+  inset: -10px;
+
+  border: 1px solid rgba(255, 82, 24, 0.13);
+
+  border-radius: 50%;
+}
+
+
+/* rotating ring */
+
+.preloader__monogram::after {
+  content: "";
+
+  position: absolute;
+
+  inset: -17px;
+
+  border-radius: 50%;
+
+  border:
+    1px solid transparent;
+
+  border-top-color: rgba(255, 82, 24, 0.65);
+
+  animation:
+    preloaderRotate 2.5s linear infinite;
+}
+
+
+/* =========================================
+   PROGRESS LINE
+========================================= */
+
+.preloader__line {
+  width: 100%;
+  height: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #ff4d1c,
+      #ff6a2b
+    );
+
+  transform-origin: left center;
+
+  box-shadow:
+    0 0 14px rgba(255, 82, 24, 0.55);
+}
+
+
+/* =========================================
+   STATUS
+========================================= */
+
+.preloader__status {
+  width: 100%;
+
+  display: flex;
+  justify-content: space-between;
+
+  margin-top: 14px;
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 10px;
+
+  letter-spacing: 0.18em;
+
+  color: rgba(255, 255, 255, 0.45);
+}
+
+
+.preloader__percentage {
+  color: #ff5a1f;
+
+  min-width: 38px;
+
+  text-align: right;
+}
+
+
+/* =========================================
+   BOTTOM
+========================================= */
+
+.preloader__bottom {
+  position: absolute;
+
+  bottom: 34px;
+
+  left: 42px;
+  right: 42px;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 9px;
+
+  letter-spacing: 0.18em;
+
+  color: rgba(255, 255, 255, 0.28);
+}
+
+
+/* =========================================
+   CORNER MARKS
+========================================= */
+
+.preloader__corner {
+  position: absolute;
+
+  width: 28px;
+  height: 28px;
+
+  opacity: 0.5;
+}
+
+
+.preloader__corner::before,
+.preloader__corner::after {
+  content: "";
+
+  position: absolute;
+
+  background: rgba(255, 82, 24, 0.55);
+}
+
+
+/* horizontal */
+
+.preloader__corner::before {
+  width: 28px;
+  height: 1px;
+}
+
+
+/* vertical */
+
+.preloader__corner::after {
+  width: 1px;
+  height: 28px;
+}
+
+
+/* top left */
+
+.preloader__corner--tl {
+  top: 32px;
+  left: 32px;
+}
+
+
+/* top right */
+
+.preloader__corner--tr {
+  top: 32px;
+  right: 32px;
+
+  transform: rotate(90deg);
+}
+
+
+/* bottom left */
+
+.preloader__corner--bl {
+  bottom: 32px;
+  left: 32px;
+
+  transform: rotate(-90deg);
+}
+
+
+/* bottom right */
+
+.preloader__corner--br {
+  bottom: 32px;
+  right: 32px;
+
+  transform: rotate(180deg);
+}
+
+
+/* =========================================
+   ANIMATION
+========================================= */
+
+@keyframes preloaderRotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .preloader__top,
+  .preloader__bottom {
+    left: 20px;
+    right: 20px;
+  }
+
+  .preloader__top {
+    top: 22px;
+  }
+
+  .preloader__bottom {
+    bottom: 22px;
+  }
+
+  .preloader__center {
+    width: 76vw;
+  }
+
+  .preloader__monogram {
+    width: 76px;
+    height: 76px;
+
+    font-size: 20px;
+
+    margin-bottom: 44px;
+  }
+
+  .preloader__status {
+    font-size: 8px;
+  }
+
+  .preloader__corner--tl {
+    top: 20px;
+    left: 20px;
+  }
+
+  .preloader__corner--tr {
+    top: 20px;
+    right: 20px;
+  }
+
+  .preloader__corner--bl {
+    bottom: 20px;
+    left: 20px;
+  }
+
+  .preloader__corner--br {
+    bottom: 20px;
+    right: 20px;
+  }
+}

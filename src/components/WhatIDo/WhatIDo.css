@@ -1,0 +1,700 @@
+/* =========================================
+   WHAT I DO
+========================================= */
+
+.what-i-do {
+  position: relative;
+
+  width: 100%;
+  min-height: 100vh;
+
+  padding:
+    100px 40px
+    140px;
+
+  background:
+    #120f17;
+
+  color:
+    #ffffff;
+
+  overflow: visible;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.what-i-do__header {
+  display: grid;
+
+  grid-template-columns:
+    minmax(450px, 1fr)
+    minmax(420px, 1fr);
+
+  gap: 80px;
+
+  align-items: start;
+}
+
+
+/* =========================================
+   WHAT I DO TITLE
+========================================= */
+
+.what-i-do__header h2 {
+  margin: 0;
+
+  font-family:
+    "Arial Narrow",
+    "Roboto Condensed",
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+
+  font-size:
+    clamp(
+      90px,
+      11vw,
+      170px
+    );
+
+  font-weight:
+    900;
+
+  line-height:
+    0.78;
+
+  letter-spacing:
+    -0.075em;
+
+  color:
+    #ffffff;
+}
+
+
+/* =========================================
+   CAPABILITIES
+========================================= */
+
+.what-i-do__intro {
+  max-width:
+    620px;
+
+  padding-top:
+    8px;
+}
+
+.what-i-do__intro span {
+  display: block;
+
+  margin-bottom:
+    22px;
+
+  color:
+    #ff6f37;
+
+  font-size:
+    12px;
+
+  font-weight:
+    800;
+
+  letter-spacing:
+    0.15em;
+
+  text-transform:
+    uppercase;
+}
+
+.what-i-do__intro p {
+  margin: 0;
+
+  max-width:
+    560px;
+
+  color:
+    rgba(
+      255,
+      255,
+      255,
+      0.65
+    );
+
+  font-size:
+    17px;
+
+  font-weight:
+    500;
+
+  line-height:
+    1.65;
+}
+
+
+/* =========================================
+   STACK AREA
+========================================= */
+
+.what-i-do__stack {
+  position: relative;
+
+  width: 100%;
+
+  margin-top:
+    90px;
+}
+
+
+/* =========================================
+   CARD CONTENT
+========================================= */
+
+.what-card {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  display: grid;
+
+  grid-template-columns:
+    110px
+    1fr;
+
+  gap: 40px;
+
+  align-items: start;
+
+  /*
+   * Important:
+   * Card controls the text color.
+   */
+  color: inherit;
+}
+
+
+/* =========================================
+   CARD NUMBER
+========================================= */
+
+.what-card__number {
+  font-size:
+    13px;
+
+  font-weight:
+    800;
+
+  letter-spacing:
+    0.08em;
+
+  opacity:
+    0.65;
+
+  color:
+    inherit;
+}
+
+
+/* =========================================
+   CARD CONTENT
+========================================= */
+
+.what-card__content {
+  max-width:
+    1000px;
+
+  color:
+    inherit;
+}
+
+
+/* =========================================
+   CARD HEADING
+========================================= */
+
+.what-card__content h3 {
+  margin: 0;
+
+  font-family:
+    "Arial Narrow",
+    "Roboto Condensed",
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+
+  font-size:
+    clamp(
+      55px,
+      7vw,
+      110px
+    );
+
+  font-weight:
+    900;
+
+  line-height:
+    0.84;
+
+  letter-spacing:
+    -0.065em;
+
+  /*
+   * Do NOT hard-code white here.
+   * It must inherit from the card.
+   */
+  color:
+    inherit !important;
+}
+
+
+/* =========================================
+   CARD META
+========================================= */
+
+.what-card__meta {
+  margin-top:
+    35px;
+
+  color:
+    #ff6f37;
+
+  font-size:
+    11px;
+
+  font-weight:
+    800;
+
+  letter-spacing:
+    0.13em;
+}
+
+
+/* =========================================
+   CARD DESCRIPTION
+========================================= */
+
+.what-card__content p {
+  max-width:
+    620px;
+
+  margin:
+    24px 0 0;
+
+  font-size:
+    16px;
+
+  line-height:
+    1.65;
+
+  /*
+   * Description follows card theme.
+   */
+  color:
+    inherit !important;
+
+  opacity:
+    0.7;
+}
+
+
+/* =========================================
+   SCROLL STACK
+========================================= */
+
+.scroll-stack-scroller {
+  position: relative;
+
+  width: 100%;
+
+  height: auto;
+
+  overflow: visible;
+
+  overscroll-behavior: auto;
+
+  -webkit-overflow-scrolling: touch;
+}
+
+
+/* =========================================
+   INNER
+========================================= */
+
+.scroll-stack-inner {
+  position: relative;
+
+  width: 100%;
+
+  min-height: 100vh;
+
+  padding:
+    8vh 0 45vh;
+}
+
+
+/* =========================================
+   STACK CARD
+========================================= */
+
+.scroll-stack-card {
+  position: sticky;
+
+  top:
+    var(--stack-top, 18vh);
+
+  width: 100%;
+
+  height: 430px;
+
+  margin-top:
+    0;
+
+  padding:
+    55px;
+
+  box-sizing:
+    border-box;
+
+  border-radius:
+    30px;
+
+  overflow:
+    hidden;
+
+  transition:
+    none;
+
+  transform:
+    scale(1);
+
+  transform-origin:
+    top center;
+
+  will-change:
+    transform;
+
+  backface-visibility:
+    hidden;
+
+  -webkit-backface-visibility:
+    hidden;
+
+  transform-style:
+    preserve-3d;
+
+  -webkit-transform:
+    scale(1);
+
+  isolation:
+    isolate;
+
+  box-shadow:
+    0 20px 60px
+    rgba(
+      0,
+      0,
+      0,
+      0.18
+    );
+}
+
+
+/* =========================================
+   CARD 01 — LIGHT
+========================================= */
+
+.scroll-stack-card:nth-child(1) {
+  background:
+    #f1eee8;
+
+  color:
+    #120f17;
+}
+
+
+/*
+ * Force all card content to use
+ * the card's dark text.
+ */
+
+.scroll-stack-card:nth-child(1)
+.what-card__content h3,
+
+.scroll-stack-card:nth-child(1)
+.what-card__content p,
+
+.scroll-stack-card:nth-child(1)
+.what-card__number {
+  color:
+    #120f17 !important;
+}
+
+
+/* =========================================
+   CARD 02 — ORANGE
+========================================= */
+
+.scroll-stack-card:nth-child(2) {
+  background:
+    #ff6f37;
+
+  color:
+    #120f17;
+}
+
+
+/*
+ * Orange card gets black text.
+ */
+
+.scroll-stack-card:nth-child(2)
+.what-card__content h3,
+
+.scroll-stack-card:nth-child(2)
+.what-card__content p,
+
+.scroll-stack-card:nth-child(2)
+.what-card__number,
+
+.scroll-stack-card:nth-child(2)
+.what-card__meta {
+  color:
+    #120f17 !important;
+}
+
+
+/* =========================================
+   CARD 03 — DARK
+========================================= */
+
+.scroll-stack-card:nth-child(3) {
+  background:
+    #17131d;
+
+  color:
+    #ffffff;
+
+  border:
+    1px solid
+    rgba(
+      255,
+      255,
+      255,
+      0.12
+    );
+}
+
+
+/*
+ * Dark card keeps white text.
+ */
+
+.scroll-stack-card:nth-child(3)
+.what-card__content h3,
+
+.scroll-stack-card:nth-child(3)
+.what-card__content p,
+
+.scroll-stack-card:nth-child(3)
+.what-card__number {
+  color:
+    #ffffff !important;
+}
+
+
+/* =========================================
+   CARD 04 — LIGHT
+========================================= */
+
+.scroll-stack-card:nth-child(4) {
+  background:
+    #e8e4dc;
+
+  color:
+    #120f17;
+}
+
+
+/*
+ * Fourth card gets black text.
+ */
+
+.scroll-stack-card:nth-child(4)
+.what-card__content h3,
+
+.scroll-stack-card:nth-child(4)
+.what-card__content p,
+
+.scroll-stack-card:nth-child(4)
+.what-card__number,
+
+.scroll-stack-card:nth-child(4)
+.what-card__meta {
+  color:
+    #120f17 !important;
+}
+
+
+/* =========================================
+   STACK END
+========================================= */
+
+.scroll-stack-end {
+  width: 100%;
+
+  height: 1px;
+
+  pointer-events:
+    none;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+
+  .what-i-do {
+    padding:
+      80px 28px
+      110px;
+  }
+
+  .what-i-do__header {
+    grid-template-columns:
+      1fr;
+
+    gap:
+      40px;
+  }
+
+  .what-i-do__intro {
+    max-width:
+      650px;
+  }
+
+  .what-card {
+    grid-template-columns:
+      70px
+      1fr;
+
+    gap:
+      25px;
+  }
+
+
+  .scroll-stack-inner {
+    padding:
+      7vh 0 40vh;
+  }
+
+  .scroll-stack-card {
+    height:
+      380px;
+
+    padding:
+      42px;
+
+    border-radius:
+      26px;
+  }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .what-i-do {
+    padding:
+      60px 18px
+      80px;
+  }
+
+  .what-i-do__header h2 {
+    font-size:
+      20vw;
+  }
+
+  .what-i-do__intro p {
+    font-size:
+      15px;
+  }
+
+  .what-i-do__stack {
+    margin-top:
+      55px;
+  }
+
+  .what-card {
+    grid-template-columns:
+      1fr;
+
+    gap:
+      18px;
+  }
+
+  .what-card__content h3 {
+    font-size:
+      13vw;
+  }
+
+  .what-card__meta {
+    font-size:
+      9px;
+
+    line-height:
+      1.5;
+  }
+
+  .what-card__content p {
+    font-size:
+      14px;
+  }
+
+
+  .scroll-stack-inner {
+    padding:
+      5vh 0 35vh;
+  }
+
+  .scroll-stack-card {
+    height:
+      340px;
+
+    padding:
+      28px;
+
+    border-radius:
+      22px;
+  }
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (
+  prefers-reduced-motion: reduce
+) {
+
+  .scroll-stack-card {
+    transition:
+      none;
+
+    will-change:
+      auto;
+  }
+
+  .what-i-do__stack *,
+  .what-i-do__stack {
+    scroll-behavior:
+      auto !important;
+  }
+}

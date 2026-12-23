@@ -1,0 +1,794 @@
+/* =========================================
+   SKILLS SECTION
+========================================= */
+
+.skills {
+  --skills-accent: #ff6f37;
+  --skills-bg: #09080d;
+  --skills-text: #f7f5f2;
+
+  position: relative;
+  width: 100%;
+  height: 100vh;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(255, 111, 55, 0.055),
+      transparent 38%
+    ),
+    var(--skills-bg);
+
+  color: var(--skills-text);
+
+  perspective: 1000px;
+  user-select: none;
+}
+
+
+/* =========================================
+   SUBTLE BACKGROUND
+========================================= */
+
+.skills::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  background-image:
+    radial-gradient(
+      rgba(255, 255, 255, 0.045) 0.6px,
+      transparent 0.6px
+    );
+
+  background-size: 28px 28px;
+
+  mask-image:
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.7),
+      transparent 85%
+    );
+
+  z-index: 0;
+}
+
+
+/* =========================================
+   BACKGROUND "SKILLS"
+========================================= */
+
+.skills__background {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  pointer-events: none;
+
+  z-index: 1;
+}
+
+.skills__background span {
+  position: absolute;
+
+  font-size: clamp(
+    180px,
+    25vw,
+    430px
+  );
+
+  font-weight: 900;
+
+  line-height: 0.8;
+
+  letter-spacing: -0.08em;
+
+  white-space: nowrap;
+
+  color: transparent;
+
+  -webkit-text-stroke:
+    2px rgba(255, 111, 55, 0.22);
+
+  opacity: 0;
+
+  transform: translateZ(0);
+
+  mix-blend-mode: screen;
+
+  text-shadow:
+    0 0 12px rgba(255, 111, 55, 0.08),
+    0 0 28px rgba(255, 111, 55, 0.05);
+}
+
+
+/* =========================================
+   SKILLS SECTION LABEL
+========================================= */
+
+.skills__section-label {
+  position: absolute;
+
+  top: 42px;
+  left: 7vw;
+
+  z-index: 20;
+
+  color: var(--skills-accent);
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.18em;
+
+  text-transform: uppercase;
+
+  pointer-events: none;
+}
+
+
+/* =========================================
+   MOBILE SECTION LABEL
+========================================= */
+
+@media (max-width: 768px) {
+  .skills__section-label {
+    top: 25px;
+    left: 8vw;
+
+    font-size: 10px;
+  }
+}
+
+
+@media (max-width: 480px) {
+  .skills__section-label {
+    top: 22px;
+    left: 8vw;
+
+    font-size: 9px;
+  }
+}
+
+
+/* =========================================
+   CAROUSEL
+========================================= */
+
+.skills__carousel {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  z-index: 10;
+
+  transform-style: preserve-3d;
+
+  /*
+    IMPORTANT:
+    DO NOT translate this container.
+
+    GSAP already controls the card
+    position through x / y / z.
+  */
+
+  transform: none;
+}
+
+
+/* =========================================
+   CARD
+========================================= */
+
+.skills__card {
+  position: absolute;
+
+  width: min(
+    440px,
+    34vw
+  );
+
+  height: 540px;
+
+  padding: 38px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: space-between;
+
+  overflow: hidden;
+
+  border-radius: 30px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.065),
+      rgba(255, 255, 255, 0.018)
+    );
+
+  backdrop-filter: blur(18px);
+
+  -webkit-backdrop-filter: blur(18px);
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.15);
+
+  box-shadow:
+    0 35px 80px
+    rgba(0, 0, 0, 0.65),
+
+    inset 0 1px 0
+    rgba(255, 255, 255, 0.07);
+
+  transform-style: preserve-3d;
+
+  will-change:
+    transform,
+    opacity;
+}
+
+
+/* =========================================
+   CARD ORANGE GLOW
+========================================= */
+
+.skills__card-glow {
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle at 15% 10%,
+      rgba(255, 111, 55, 0.13),
+      transparent 35%
+    );
+
+  opacity: 0.55;
+}
+
+
+/* =========================================
+   CARD TOP
+========================================= */
+
+.skills__card-top {
+  position: relative;
+
+  z-index: 2;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+}
+
+
+/* =========================================
+   CARD TAG
+========================================= */
+
+.skills__tag {
+  padding:
+    7px
+    11px;
+
+  border-radius: 4px;
+
+  border:
+    1px solid
+    rgba(255, 111, 55, 0.25);
+
+  background:
+    rgba(255, 111, 55, 0.07);
+
+  color:
+    var(--skills-accent);
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 9px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.16em;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================
+   CARD COUNTER
+========================================= */
+
+.skills__counter {
+  color:
+    rgba(
+      247,
+      245,
+      242,
+      0.38
+    );
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 10px;
+
+  letter-spacing: 0.08em;
+}
+
+
+/* =========================================
+   CARD CONTENT
+========================================= */
+
+.skills__card-content {
+  position: relative;
+
+  z-index: 2;
+
+  margin-top: auto;
+
+  margin-bottom: auto;
+}
+
+
+/* =========================================
+   CARD TITLE
+========================================= */
+
+.skills__card-content h2 {
+  max-width: 380px;
+
+  margin:
+    0
+    0
+    20px;
+
+  font-size:
+    clamp(
+      32px,
+      3vw,
+      46px
+    );
+
+  line-height: 0.98;
+
+  letter-spacing: -0.045em;
+
+  font-weight: 800;
+
+  color:
+    var(--skills-text);
+}
+
+
+/* =========================================
+   CARD DESCRIPTION
+========================================= */
+
+.skills__card-content p {
+  max-width: 370px;
+
+  margin: 0;
+
+  color:
+    rgba(
+      247,
+      245,
+      242,
+      0.56
+    );
+
+  font-size: 13px;
+
+  line-height: 1.75;
+}
+
+
+/* =========================================
+   CARD BOTTOM
+========================================= */
+
+.skills__card-bottom {
+  position: relative;
+
+  z-index: 2;
+
+  padding-top: 24px;
+
+  margin-bottom: 75px;
+
+  border-top:
+    1px solid
+    rgba(255, 255, 255, 0.11);
+}
+
+
+/* =========================================
+   SKILL LIST
+========================================= */
+
+.skills__skill-list {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 8px;
+}
+
+
+/* =========================================
+   SKILL BADGE
+========================================= */
+
+.skills__skill {
+  padding:
+    8px
+    11px;
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.11);
+
+  border-radius: 4px;
+
+  background:
+    rgba(255, 255, 255, 0.035);
+
+  color:
+    rgba(
+      247,
+      245,
+      242,
+      0.72
+    );
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 10px;
+
+  line-height: 1;
+
+  transition:
+    border-color 250ms ease,
+    color 250ms ease,
+    background 250ms ease,
+    box-shadow 250ms ease;
+}
+
+
+/* =========================================
+   SKILL HOVER
+========================================= */
+
+.skills__skill:hover {
+  border-color:
+    rgba(
+      255,
+      111,
+      55,
+      0.7
+    );
+
+  color:
+    var(--skills-accent);
+
+  background:
+    rgba(
+      255,
+      111,
+      55,
+      0.06
+    );
+
+  box-shadow:
+    0 0 12px
+    rgba(
+      255,
+      111,
+      55,
+      0.12
+    );
+}
+
+
+/* =========================================
+   INDICATOR
+========================================= */
+
+.skills__indicator {
+  position: absolute;
+
+  right: 20px;
+  bottom: 20px;
+
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background:
+    var(--skills-accent);
+
+  box-shadow:
+    0 0 18px
+    rgba(
+      255,
+      111,
+      55,
+      0.8
+    );
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+  .skills {
+    height: 100svh;
+
+    min-height: 650px;
+
+    overflow: hidden;
+  }
+
+
+  /* =======================================
+     MOBILE BACKGROUND
+  ======================================= */
+
+  .skills__background span {
+    font-size: 42vw;
+
+    -webkit-text-stroke:
+      1px
+      rgba(
+        255,
+        111,
+        55,
+        0.17
+      );
+  }
+
+
+  /* =======================================
+     MOBILE HEADING
+  ======================================= */
+
+  .skills__heading {
+    top: 25px;
+
+    left: 8vw;
+
+    width: 84vw;
+  }
+
+
+  .skills__heading-label {
+    margin-bottom: 12px;
+
+    font-size: 10px;
+  }
+
+
+  .skills__heading h2 {
+    font-size: 34px;
+
+    line-height: 0.95;
+  }
+
+
+  .skills__heading p {
+    max-width: 90%;
+
+    margin-top: 12px;
+
+    font-size: 11px;
+
+    line-height: 1.55;
+  }
+
+
+  /* =======================================
+     MOBILE CAROUSEL
+  ======================================= */
+
+  .skills__carousel {
+    height: 100%;
+
+    justify-content: flex-start;
+
+    align-items: center;
+
+    overflow-x: auto;
+
+    overflow-y: hidden;
+
+    padding:
+      150px
+      9vw
+      0;
+
+    gap: 18px;
+
+    scroll-snap-type:
+      x mandatory;
+
+    scrollbar-width: none;
+
+    -ms-overflow-style: none;
+
+    touch-action: pan-x;
+
+    transform: none;
+  }
+
+
+  .skills__carousel::-webkit-scrollbar {
+    display: none;
+  }
+
+
+  /* =======================================
+     MOBILE CARDS
+  ======================================= */
+
+  .skills__card {
+    position: relative;
+
+    flex:
+      0 0
+      min(
+        82vw,
+        380px
+      );
+
+    width:
+      min(
+        82vw,
+        380px
+      );
+
+    height:
+      min(
+        76vh,
+        530px
+      );
+
+    padding: 30px;
+
+    border-radius: 25px;
+
+    scroll-snap-align: center;
+
+    transform:
+      none !important;
+  }
+
+
+  .skills__card-content h2 {
+    font-size: 34px;
+  }
+
+
+  .skills__card-content p {
+    font-size: 12px;
+  }
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+  .skills__heading {
+    top: 22px;
+
+    left: 8vw;
+
+    width: 84vw;
+  }
+
+
+  .skills__heading-label {
+    font-size: 9px;
+
+    margin-bottom: 9px;
+  }
+
+
+  .skills__heading h2 {
+    font-size: 30px;
+
+    line-height: 0.96;
+  }
+
+
+  .skills__heading p {
+    font-size: 10px;
+
+    margin-top: 10px;
+  }
+
+
+  .skills__carousel {
+    padding:
+      130px
+      8vw
+      0;
+  }
+
+
+  .skills__card {
+    padding: 25px;
+
+    height: 500px;
+  }
+
+
+  .skills__card-content h2 {
+    font-size: 30px;
+  }
+
+
+  .skills__skill {
+    font-size: 9px;
+
+    padding:
+      7px
+      9px;
+  }
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .skills__card,
+  .skills__skill {
+    transition: none;
+  }
+}

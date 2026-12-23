@@ -1,0 +1,194 @@
+/* =========================================================
+   NAICHAL PORTFOLIO
+   CUSTOM USER CURSOR
+========================================================= */
+
+.user-cursor {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  z-index: 2147483647;
+
+  pointer-events: none;
+
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+
+  width: max-content;
+  height: max-content;
+
+  margin: 0;
+  padding: 0;
+
+  transform-origin: 0 0;
+
+  will-change: transform;
+
+  user-select: none;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   CURSOR ARROW
+========================================================= */
+
+.user-cursor-arrow {
+  display: block;
+
+  width: 18px;
+  height: 19px;
+
+  flex-shrink: 0;
+
+  /*
+   * Reference cursor direction
+   */
+  transform:
+    translate(-2px, -2px)
+    rotate(-70deg);
+
+  transform-origin: center center;
+
+  filter:
+    drop-shadow(
+      0 0 4px
+      rgba(255, 111, 55, 0.75)
+    )
+    drop-shadow(
+      0 0 10px
+      rgba(255, 111, 55, 0.35)
+    );
+}
+
+
+/* =========================================================
+   NG NAME TAG
+========================================================= */
+
+.user-cursor-name {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-width: 34px;
+  height: 22px;
+
+  padding: 0 9px;
+
+  margin-top: 6px;
+
+  border-radius: 999px;
+
+  background: #ff6f37;
+
+  border: 1px solid
+    rgba(255, 138, 91, 0.85);
+
+  color: #ffffff;
+
+  font-family:
+    "Inter",
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 1px;
+
+  line-height: 1;
+
+  text-transform: uppercase;
+
+  white-space: nowrap;
+
+  box-shadow:
+    0 0 8px
+    rgba(255, 111, 55, 0.4),
+
+    0 0 18px
+    rgba(255, 111, 55, 0.18);
+}
+
+
+/* =========================================================
+   HIDE NATIVE CURSOR
+========================================================= */
+
+html,
+body,
+#root,
+#root *,
+a,
+button,
+input,
+textarea,
+select,
+label,
+[role="button"] {
+  cursor: none !important;
+}
+
+
+/* =========================================================
+   CUSTOM CURSOR ITSELF
+========================================================= */
+
+.user-cursor,
+.user-cursor * {
+  cursor: none !important;
+
+  pointer-events: none !important;
+}
+
+
+/* =========================================================
+   MOBILE / TOUCH
+========================================================= */
+
+@media (max-width: 768px),
+       (pointer: coarse) {
+
+  html,
+  body,
+  #root,
+  #root *,
+  a,
+  button,
+  input,
+  textarea,
+  select,
+  label,
+  [role="button"] {
+    cursor: auto !important;
+  }
+
+  .user-cursor {
+    display: none !important;
+  }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .user-cursor {
+    transition: none !important;
+  }
+
+  .user-cursor-name {
+    transition: none !important;
+  }
+}

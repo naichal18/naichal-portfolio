@@ -1,0 +1,990 @@
+.certifications {
+  --accent: #ff6427;
+  --bg: #09090b;
+  --text: #f5f5f5;
+
+  position: relative;
+
+  width: 100%;
+  min-height: 100vh;
+
+  padding: 90px 0 80px;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(255, 72, 20, 0.08),
+      transparent 38%
+    ),
+    var(--bg);
+
+  color: var(--text);
+
+  isolation: isolate;
+}
+
+
+/* =========================================================
+   BACKGROUND
+========================================================= */
+
+.certifications__background {
+  position: absolute;
+
+  inset: 0;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  overflow: hidden;
+
+  pointer-events: none;
+
+  z-index: -5;
+}
+
+.certifications__background span {
+  font-size:
+    clamp(
+      100px,
+      17vw,
+      280px
+    );
+
+  font-weight: 900;
+
+  line-height: 0.8;
+
+  letter-spacing: -0.08em;
+
+  white-space: nowrap;
+
+  color: transparent;
+
+  -webkit-text-stroke:
+    1px rgba(255, 100, 39, 0.06);
+
+  opacity: 0.5;
+}
+
+
+/* =========================================================
+   NOISE
+========================================================= */
+
+.certifications__noise {
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  z-index: -3;
+
+  opacity: 0.035;
+
+  background-image:
+    radial-gradient(
+      rgba(255, 255, 255, 0.5) 0.5px,
+      transparent 0.5px
+    );
+
+  background-size: 5px 5px;
+}
+
+
+/* =========================================================
+   LABEL
+========================================================= */
+
+.certifications__label {
+  position: relative;
+
+  z-index: 100;
+
+  width:
+    min(
+      1200px,
+      90%
+    );
+
+  margin: 0 auto;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  color:
+    rgba(255, 100, 39, 0.85);
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.18em;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================================
+   STAGE
+========================================================= */
+
+.certifications__stage {
+  position: relative;
+
+  width:
+    min(
+      1400px,
+      100%
+    );
+
+  height: 820px;
+
+  margin: 25px auto 0;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  perspective: 1800px;
+
+  transform-style: preserve-3d;
+
+  isolation: isolate;
+}
+
+
+/* =========================================================
+   CENTER GLOW
+========================================================= */
+
+.certifications__stage::after {
+  content: "";
+
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  width: 600px;
+  height: 600px;
+
+  transform:
+    translate(-50%, -50%);
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(255, 72, 20, 0.13),
+      transparent 70%
+    );
+
+  filter: blur(45px);
+
+  pointer-events: none;
+
+  z-index: -2;
+}
+
+
+/* =========================================================
+   ORIGIN
+========================================================= */
+
+.certifications__origin {
+  position: relative;
+
+  width: 0;
+  height: 0;
+
+  transform-style: preserve-3d;
+
+  isolation: isolate;
+}
+
+
+/* =========================================================
+   FOLDER BACK
+========================================================= */
+
+.certifications__folder-back {
+  position: absolute;
+
+  left: 0;
+  top: 0;
+
+  width: 360px;
+  height: 220px;
+
+  transform:
+    translate(-50%, -50%);
+
+  z-index: 5;
+
+  border-radius: 24px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #211e22,
+      #111013
+    );
+
+  border:
+    1px solid
+    rgba(255, 72, 20, 0.42);
+
+  box-shadow:
+    0 30px 75px
+    rgba(0, 0, 0, 0.75),
+
+    0 0 55px
+    rgba(255, 72, 20, 0.12);
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  transform-style: preserve-3d;
+}
+
+
+/* =========================================================
+   FOLDER TAB
+========================================================= */
+
+.certifications__folder-tab {
+  position: absolute;
+
+  left: 25px;
+  top: -28px;
+
+  width: 110px;
+  height: 30px;
+
+  border-radius:
+    15px
+    15px
+    0
+    0;
+
+  background:
+    #1b191d;
+
+  border:
+    1px solid
+    rgba(255, 72, 20, 0.32);
+
+  border-bottom: none;
+
+  z-index: -1;
+}
+
+
+/* =========================================================
+   FOLDER TEXT
+========================================================= */
+
+.certifications__folder-text {
+  position: relative;
+
+  z-index: 10;
+
+  color:
+    rgba(255, 100, 39, 0.7);
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 20px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.12em;
+}
+
+
+/* =========================================================
+   FOLDER GLOW
+========================================================= */
+
+.certifications__folder-glow {
+  position: absolute;
+
+  inset: 0;
+
+  border-radius: inherit;
+
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(255, 72, 20, 0.08),
+      transparent 68%
+    );
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   CARDS WRAPPER
+   IMPORTANT: ABOVE COVER
+========================================================= */
+
+.certifications__cards {
+  position: absolute;
+
+  inset: 0;
+
+  /*
+   * VERY IMPORTANT
+   *
+   * Cards wrapper itself must be above
+   * the folder cover.
+   */
+  z-index: 70;
+
+  pointer-events: none;
+
+  transform-style: preserve-3d;
+
+  isolation: isolate;
+}
+
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.certifications__card {
+  position: absolute;
+
+  left: 0;
+  top: 0;
+
+  width: 370px;
+  height: 235px;
+
+  padding: 27px;
+
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  overflow: hidden;
+
+  border-radius: 22px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(30, 28, 32, 0.98),
+      rgba(15, 14, 17, 0.98)
+    );
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.13);
+
+  box-shadow:
+    0 25px 55px
+    rgba(0, 0, 0, 0.7),
+
+    inset 0 1px 0
+    rgba(255, 255, 255, 0.06);
+
+  opacity: 0;
+
+  transform:
+    translate(-50%, -50%);
+
+  z-index: 70;
+
+  pointer-events: auto;
+
+  transform-style: preserve-3d;
+
+  will-change:
+    transform,
+    opacity;
+}
+
+/* =========================================================
+   CARD GLOW
+========================================================= */
+
+.certifications__card-glow {
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle at 15% 10%,
+      rgba(255, 100, 39, 0.13),
+      transparent 38%
+    );
+
+  opacity: 0.65;
+}
+
+
+/* =========================================================
+   CARD TOP
+========================================================= */
+
+.certifications__card-top {
+  position: relative;
+
+  z-index: 2;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+}
+
+
+/* =========================================================
+   NUMBER
+========================================================= */
+
+.certifications__number {
+  padding:
+    6px 10px;
+
+  border:
+    1px solid
+    rgba(255, 100, 39, 0.25);
+
+  border-radius: 4px;
+
+  background:
+    rgba(255, 100, 39, 0.06);
+
+  color: var(--accent);
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.14em;
+}
+
+.certifications__type {
+  color:
+    rgba(255, 100, 39, 0.72);
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 9px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.1em;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================================
+   TYPE
+========================================================= */
+
+.certifications__type {
+  color:
+    rgba(255, 100, 39, 0.72);
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 8px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.1em;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.certifications__card-content {
+  position: relative;
+
+  z-index: 2;
+
+  margin-top: auto;
+
+  margin-bottom: auto;
+}
+
+
+.certifications__issuer {
+  display: block;
+
+  margin-bottom: 9px;
+
+  color:
+    rgba(255, 255, 255, 0.42);
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 8px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.08em;
+
+  white-space: nowrap;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+}
+
+
+.certifications__card-content h3 {
+  margin:
+    0 0 9px;
+
+  color: #f5f5f5;
+
+  font-size: 23px;
+
+  line-height: 1.15;
+
+  font-weight: 800;
+
+  letter-spacing: -0.025em;
+}
+
+
+.certifications__card-content p {
+  margin: 0;
+
+  color:
+    rgba(255, 255, 255, 0.58);
+
+  font-size: 10.5px;
+
+  line-height: 1.5;
+
+  display: -webkit-box;
+
+  -webkit-box-orient: vertical;
+
+  -webkit-line-clamp: 2;
+
+  line-clamp: 2;
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   BOTTOM
+========================================================= */
+
+.certifications__card-bottom {
+  position: relative;
+
+  z-index: 2;
+
+  padding-top: 9px;
+
+  border-top:
+    1px solid
+    rgba(255, 255, 255, 0.08);
+}
+
+
+.certifications__tags {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 6px;
+
+  margin-bottom: 9px;
+}
+
+.certifications__tags span {
+  padding:
+    5px 8px;
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.09);
+
+  border-radius: 4px;
+
+  background:
+    rgba(255, 255, 255, 0.04);
+
+  color:
+    rgba(255, 255, 255, 0.58);
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 8px;
+}
+
+
+/* =========================================================
+   VERIFIED
+========================================================= */
+
+.certifications__verified {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  color:
+    rgba(255, 100, 39, 0.78);
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 8px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.08em;
+}
+
+
+/* =========================================================
+   DOT
+========================================================= */
+
+.certifications__dot {
+  position: absolute;
+
+  right: 13px;
+  bottom: 13px;
+
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+
+  background: var(--accent);
+
+  box-shadow:
+    0 0 12px
+    rgba(255, 100, 39, 0.8);
+}
+
+
+/* =========================================================
+   FOLDER FRONT / COVER
+========================================================= */
+
+.certifications__folder-front {
+  position: absolute;
+
+  left: 0;
+  top: 0;
+
+  width: 360px;
+  height: 220px;
+
+  transform:
+    translate(
+      -50%,
+      -50%
+    );
+
+  transform-origin:
+    bottom center;
+
+  transform-style: preserve-3d;
+
+  /*
+   * COVER BELOW CARDS.
+   */
+  z-index: 60;
+
+  pointer-events: none;
+
+  will-change:
+    transform;
+}
+
+
+/* =========================================================
+   FRONT BODY
+========================================================= */
+
+.certifications__folder-front-body {
+  position: absolute;
+
+  left: 0;
+  bottom: 0;
+
+  width: 100%;
+  height: 86%;
+
+  border-radius:
+    7px
+    7px
+    24px
+    24px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #211e22,
+      #141316
+    );
+
+  border:
+    1px solid
+    rgba(255, 72, 20, 0.38);
+
+  box-shadow:
+    0 -5px 25px
+    rgba(0, 0, 0, 0.75),
+
+    0 25px 60px
+    rgba(0, 0, 0, 0.65);
+
+  display: flex;
+
+  align-items: flex-start;
+
+  justify-content: center;
+}
+
+
+/* =========================================================
+   HANDLE
+========================================================= */
+
+.certifications__folder-handle {
+  width: 80px;
+
+  height: 5px;
+
+  margin-top: 18px;
+
+  border-radius: 10px;
+
+  background:
+    rgba(255, 255, 255, 0.17);
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.certifications__footer-line {
+  position: relative;
+
+  z-index: 100;
+
+  width:
+    min(
+      1200px,
+      90%
+    );
+
+  margin: 0 auto;
+
+  padding-top: 16px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  border-top:
+    1px solid
+    rgba(255, 255, 255, 0.08);
+
+  color:
+    rgba(255, 255, 255, 0.28);
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 8px;
+
+  letter-spacing: 0.15em;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1200px) {
+
+  .certifications__stage {
+    height: 760px;
+  }
+
+  .certifications__card {
+    width: 290px;
+    height: 190px;
+  }
+
+  .certifications__folder-back,
+  .certifications__folder-front {
+    width: 330px;
+    height: 205px;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .certifications {
+    min-height: 1100px;
+
+    padding:
+      70px 0 80px;
+  }
+
+  .certifications__stage {
+    height: 900px;
+  }
+
+  .certifications__card {
+    width: 245px;
+    height: 160px;
+
+    padding: 17px;
+
+    border-radius: 18px;
+  }
+
+  .certifications__folder-back,
+  .certifications__folder-front {
+    width: 270px;
+    height: 175px;
+  }
+
+  .certifications__folder-text {
+    font-size: 15px;
+  }
+
+  .certifications__card-content h3 {
+    font-size: 15px;
+  }
+
+  .certifications__card-content p {
+    font-size: 7px;
+  }
+
+  .certifications__footer-line {
+    width: 86%;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 12px;
+  }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+  .certifications__stage {
+    height: 820px;
+  }
+
+  .certifications__card {
+    width: 220px;
+    height: 145px;
+
+    padding: 14px;
+  }
+
+  .certifications__folder-back,
+  .certifications__folder-front {
+    width: 245px;
+    height: 158px;
+  }
+
+  .certifications__card-content h3 {
+    font-size: 13px;
+  }
+
+  .certifications__card-content p {
+    font-size: 6.5px;
+  }
+
+  .certifications__tags span {
+    font-size: 6px;
+    padding: 3px 5px;
+  }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .certifications__card,
+  .certifications__folder-front {
+    transition: none;
+  }
+}
